@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ivy - Heart Catcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart">💕</div>
+        <div class="heart">💖</div>
+        <div class="heart">💗</div>
+        <div class="heart">💝</div>
+        <div class="heart">💘</div>
+        <div class="heart">💕</div>
+        <div class="heart">💖</div>
+        <div class="heart">💗</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="pixel-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="pixel-text">FOR IVY</span>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+
+        
+        <div class="hero-content">
+
+            
+            <h1 class="pixel-title">Heart Catcher</h1>
+            <p class="pixel-subtitle">Hearts are falling, and it's your job to catch them. Each level you complete reveals a hidden message from me. Good luck!</p>
+            
+            <div class="pixel-heart-container">
+                <div class="pixel-heart" onclick="playHeartSound()">💖</div>
+            </div>
+            
+            <button class="pixel-btn" onclick="showPage('game')">
+                <span>▶ START GAME</span>
+            </button>
+            
+            <button class="pixel-btn secondary" onclick="showPage('letters')">
+                <span>📜 VIEW LETTERS</span>
+            </button>
+            
+            <div class="developer-credit">
+                <span>Developed by Jaymie</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letters Section -->
+    <section id="letters" class="page-section hidden">
+        <div class="container">
+            <h2 class="section-title">LOVE LETTERS</h2>
+            
+            <div class="letters-grid">
+                <div class="letter-card" data-level="1" onclick="openLetter(1)">
+                    <div class="letter-icon">📜</div>
+                    <div class="letter-title">LETTER 1</div>
+                    <div class="letter-lock" id="lock-1">🔒</div>
+                </div>
+                
+                <div class="letter-card" data-level="2" onclick="openLetter(2)">
+                    <div class="letter-icon">📜</div>
+                    <div class="letter-title">LETTER 2</div>
+                    <div class="letter-lock" id="lock-2">🔒</div>
+                </div>
+                
+                <div class="letter-card" data-level="3" onclick="openLetter(3)">
+                    <div class="letter-icon">📜</div>
+                    <div class="letter-title">LETTER 3</div>
+                    <div class="letter-lock" id="lock-3">🔒</div>
+                </div>
+                
+                <div class="letter-card" data-level="4" onclick="openLetter(4)">
+                    <div class="letter-icon">📜</div>
+                    <div class="letter-title">LETTER 4</div>
+                    <div class="letter-lock" id="lock-4">🔒</div>
+                </div>
+                
+                <div class="letter-card" data-level="5" onclick="openLetter(5)">
+                    <div class="letter-icon">📜</div>
+                    <div class="letter-title">LETTER 5</div>
+                    <div class="letter-lock" id="lock-5">🔒</div>
+                </div>
+                
+                <div class="letter-card" data-level="6" onclick="openLetter(6)">
+                    <div class="letter-icon">💌</div>
+                    <div class="letter-title">FINAL LETTER</div>
+                    <div class="letter-lock" id="lock-6">🔒</div>
+                </div>
+            </div>
+            
+            <div class="letters-buttons">
+                <button class="pixel-btn secondary" onclick="showPage('home')">
+                    <span>🏠 HOME</span>
+                </button>
+                
+                <button class="pixel-btn" onclick="showPage('game')">
+                    <span>🎮 PLAY GAME</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Reading Modal -->
+    <div id="letter-modal" class="modal hidden">
+        <div class="modal-content letter-content">
+            <div class="modal-header">
+                <h3 id="letter-modal-title">LETTER 1</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="letter-terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-title" id="letter-file-name">love_letter_1.txt</span>
+                    </div>
+                    
+                    <div class="terminal-body">
+                        <div class="typing-text" id="letter-content">
+                            <span class="cursor">|</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Section -->
+    <section id="game" class="page-section hidden">
+        <div class="container">
+            <div class="game-window">
+            
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-title-bar">
+                        <div class="game-title">LEVEL <span id="current-level">1</span> - <span id="game-difficulty">EASY</span></div>
+                        <div class="game-window-controls">
+                            <button class="window-btn minimize" onclick="showPage('home')" title="Home">
+                                <span>−</span>
+                            </button>
+                            <button class="window-btn close" onclick="showPage('home')" title="Close">
+                                <span>×</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-stats-bar">
+                        <div class="stat-group">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-value" id="game-score">0</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-icon">💖</div>
+                            <div class="stat-value" id="hearts-left">5</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-value" id="game-time">30</div>
+                        </div>
+                        <div class="stat-group">
+                            <div class="stat-icon">📜</div>
+                            <div class="stat-value" id="letters-unlocked">0/6</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="game-area" class="game-area">
+                    <div class="game-message" id="game-message">
+                        Level 1: Catch 5 hearts to unlock Letter 1!
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button class="game-btn primary" onclick="startGame()" id="start-btn">
+                        <span>▶ START LEVEL</span>
+                    </button>
+                    
+                    <button class="game-btn secondary" onclick="showPage('letters')" id="letters-btn">
+                        <span>📜 LETTERS</span>
+                    </button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <div class="modal-overlay hidden"></div>
+
+    <!-- Audio for fun sounds -->
+    <audio id="love-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmEaHk2N1u7sOGk4WYnFrdbFaTJBhOPqJJB8Qr9RJfEGMKLQ1EEGcKQVTLOvh4ZhWQ/X1NjKuT47Rn/MrrOQfR8QEG6BmJaQhYhIUz8Pd4qBkLGBq2YCwEvWkOQKkKRHGW4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html> 
